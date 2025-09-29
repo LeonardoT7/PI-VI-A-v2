@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Doações para o Asilo de Mendigos de Pelotas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header>
+    <h1>Sistema de Doações para o Asilo de Mendigos de Pelotas</h1>
+    <nav>
+      <a href="{{ url_for('doadores.listar') }}">Doadores</a>
+      <a href="{{ url_for('doacoes.listar') }}">Doações</a>
+      <a href="{{ url_for('auth.logout') }}">Sair</a>
+    </nav>
+  </header>
+
+  <!-- Conteúdo específico de cada página -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>&copy; 2025 Sistema de Doações para o Asilo de Mendigos de Pelotas</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Doadores</h2>
+
+<!-- Formulário de novo doador -->
+<form method="POST" action="{{ url_for('doadores.novo') }}">
+  <input type="text" name="nome" placeholder="Nome" required>
+  <input type="email" name="email" placeholder="Email" required>
+  <input type="text" name="telefone" placeholder="Telefone">
+  <input type="text" name="endereco" placeholder="Endereço">
+  <button type="submit">Cadastrar</button>
+</form>
+
+<hr>
+
+<!-- Lista de doadores -->
+<table border="1" cellpadding="5">
+  <tr>
+    <th>ID</th>
+    <th>Nome</th>
+    <th>Email</th>
+    <th>Telefone</th>
+    <th>Endereço</th>
+    <th>Ações</th>
+  </tr>
+  {% for doador in doadores %}
+  <tr>
+    <td>{{ doador.id }}</td>
+    <td>{{ doador.nome }}</td>
+    <td>{{ doador.email }}</td>
+    <td>{{ doador.telefone }}</td>
+    <td>{{ doador.endereco }}</td>
+    <td>
+      <a href="{{ url_for('doadores.editar', id=doador.id) }}">Editar</a>
+      <form method="POST" action="{{ url_for('doadores.excluir', id=doador.id) }}" style="display:inline;">
+        <button type="submit" onclick="return confirm('Deseja excluir este doador?')">Excluir</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

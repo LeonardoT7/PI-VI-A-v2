@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Editar Doador</h2>
+
+<form method="POST" action="{{ url_for('doadores.editar', id=doador.id) }}">
+  <input type="text" name="nome" value="{{ doador.nome }}" required>
+  <input type="email" name="email" value="{{ doador.email }}" required>
+  <input type="text" name="telefone" value="{{ doador.telefone }}">
+  <input type="text" name="endereco" value="{{ doador.endereco }}">
+  <button type="submit">Salvar Alterações</button>
+</form>
+
+<a href="{{ url_for('doadores.listar') }}">Voltar</a>
+{% endblock %}
